@@ -1,0 +1,34 @@
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.model.usuario import UsuarioModel
+from app.schema.usuario import UsuarioSchema
+
+usuario = APIRouter()
+
+@usuario.post("/")
+async def criar_usuario(dados: UsuarioSchema, db: Session = Depends(get_db)):
+    novo_usuario = UsuarioModel(**dados.model_dump())
+    db.add(novo_usuario)
+    db.commit()
+    db.refresh(novo_usuario)
+    return novo_usuario
+
+@usuario.get("/usuarios")
+async def listar_usuarios(db: Session = Depends(get_db)):
+    return db.query(UsuarioModel).all()
+@usuario.put("/usuarios/{id}")
+async def atualizar_usuario(id: int, dados: UsuarioSchema, db: Session =
+                           Depends(get_db)):
+    usuario_api = db.query(UsuarioModel).filter(UsuarioModel.id == id).first()
+
+    if not usuario_api:
+        raise HTTPException(status_code=404, detail="Usuário não encontrado")
+    
+    for chave, valor in dados.model_dump(exclude_unset=True).items():
+        setattr(usuario_api, chave, valor)
+    
+    
+    db.commit()
+    db.refresh(usuario_api)
+    return {"mensagem": "Usuário atualizado com sucesso", "usuario": usuario_api}

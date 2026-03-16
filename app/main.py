@@ -1,6 +1,14 @@
-def main():
-    print("Hello from api-viagens!")
+from fastapi import FastAPI
+from app.database import Base, engine
+from app.route.usuario import usuario
 
+# Criar todas as entidades no banco de dados
+Base.metadata.create_all(bind=engine)
 
-if __name__ == "__main__":
-    main()
+app = FastAPI()
+
+app.include_router(usuario)
+
+@app.get("/")
+async def health_check():
+    return {"status": "API Online"}
