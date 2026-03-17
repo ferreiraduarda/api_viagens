@@ -29,7 +29,6 @@ async def atualizar_usuario(id: int, dados: UsuarioSchema, db: Session =
     for chave, valor in dados.model_dump(exclude_unset=True).items():
         setattr(usuario_api, chave, valor)
     
-    
     db.commit()
     db.refresh(usuario_api)
     return {"mensagem": "Usuário atualizado com sucesso", "usuario":
