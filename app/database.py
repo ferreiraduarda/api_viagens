@@ -1,18 +1,22 @@
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, declarative_base
 from dotenv import load_dotenv
+from pathlib import Path
+from os import getenv
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
-SERVER_URL = "mysql+pymysql://root:admin@localhost"
+#string de conexão para o servidor MySQL, sem especificar o banco de dados
+SERVER_URL = f"mysql+pymysql://{getenv('DB_USER')}:{getenv('DB_PSWD')}@{getenv('DB_HOST')}"
 
 engine_server = create_engine(SERVER_URL)
 
 with engine_server.connect() as conn:
-    conn.execute(text("CREATE DATABASE IF NOT EXISTS viagens_db"))
+    conn.execute(text(f"CREATE DATABASE IF NOT EXISTS {getenv('DB_NAME')}"))
     conn.commit()
 
-DATABASE_URL = "mysql+pymysql://root:admin@localhost/viagens_db"
+DATABASE_URL = f"mysql+pymysql://{getenv('DB_USER')}:{getenv('DB_PSWD')}@{getenv('DB_HOST')}/{getenv('DB_NAME')}"
 
 # Criar um "motor" que fará o gerenciamento da conexão
 engine = create_engine(DATABASE_URL)

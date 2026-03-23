@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, ForeignKey, Enum
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import relationship, mapped_column
 from app.database import Base
 import enum
 
@@ -17,6 +17,6 @@ class ModeloVeiculoModel(Base):
     ano = Column(Integer, nullable=False)
     capacidade = Column(Integer, nullable=False)
     propriedade = Column(Enum(PropriedadeEnum), nullable=False)
-    id_combustivel = Column(Integer, ForeignKey("combustivel.id"),
-                             nullable=False)
-    combustivel = relationship("CombustivelModel", back_populates="combustivel")
+    id_combustivel = mapped_column(ForeignKey("combustivel.id"), nullable=False)
+    combustivel = relationship("CombustivelModel", back_populates="modelo_veiculo")
+    veiculo = relationship("VeiculoModel", back_populates="modelo_veiculo")

@@ -1,5 +1,3 @@
-from asyncio.sslproto import AppProtocolState
-
 from fastapi import FastAPI
 from app.database import Base, engine
 from app.route.usuario import usuario
