@@ -10,13 +10,13 @@ POST {{baseUrl}}/criar-usuario
 Content-Type: application/json
 
 {
-    "nome": "Clara",
-    "cpf": "92902093598",
-    "data_nascimento": "2001-01-02",
-    "idade": 25,
-    "email": "clara3@email.com",
-    "senha": "senha_3segura",
-    "usuario": "clara_"
+    "nome": "João Marcos",
+    "cpf": "08987867567",
+    "data_nascimento": "09/09/1985",
+    "idade": 40,
+    "email": "joao@email.com",
+    "senha": "senha_4segura",
+    "usuario": "joao7"
 }
 
 ### Criar Combustível (Obrigatório para Modelo de Veículo)
@@ -25,7 +25,7 @@ Content-Type: application/json
 
 {
     "nome": "Flex",
-    "descricao": "Mistura de Gasolina e Etanol",
+    "descricao": "Gasolina",
     "fator_carbono": 1.5
 }
 

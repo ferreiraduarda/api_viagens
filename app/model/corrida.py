@@ -17,7 +17,7 @@ class CorridaModel(Base):
     id_motorista = mapped_column(ForeignKey("motorista.id"), nullable=True)
     id_servico = mapped_column(ForeignKey("servico.id"), nullable=False)
     id_avaliacao = mapped_column(ForeignKey("avaliacao.id"), nullable=True)
-    datahora_inicio = Column(DateTime, default=datetime.now)
+    datahora_inicio = Column(DateTime, default=datetime.now)     
     datahora_fim = Column(DateTime, nullable=True)
     local_partida = Column(String(255), nullable=False)
     local_destino = Column(String(255), nullable=False)

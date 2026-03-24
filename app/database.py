@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from pathlib import Path
 from os import getenv
 
+#localiza e lê o arquivo .env
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
@@ -12,6 +13,7 @@ SERVER_URL = f"mysql+pymysql://{getenv('DB_USER')}:{getenv('DB_PSWD')}@{getenv('
 
 engine_server = create_engine(SERVER_URL)
 
+#conexão temporária
 with engine_server.connect() as conn:
     conn.execute(text(f"CREATE DATABASE IF NOT EXISTS {getenv('DB_NAME')}"))
     conn.commit()

@@ -7,8 +7,9 @@ from app.schema.usuario import UsuarioSchema
 usuario = APIRouter(tags=["Usuários"])
 
 @usuario.post("/criar-usuario")
-async def criar_usuario(dados: UsuarioSchema, db: Session = Depends(get_db)):
-    novo_usuario = UsuarioModel(**dados.model_dump())
+async def criar_usuario(dados: UsuarioSchema, db: Session = Depends(get_db)): 
+# injeção de dependência, antes de rodar vai até o database e traz a conexão com o banco
+    novo_usuario = UsuarioModel(**dados.model_dump()) # dicionário
     db.add(novo_usuario)
     db.commit()
     db.refresh(novo_usuario)
@@ -47,3 +48,5 @@ async def deletar_usuario(id: int, db: Session = Depends(get_db)):
     db.delete(usuario_api)
     db.commit()
     return None
+
+# define como os dados serão armazenados no disco rígido, mysql

@@ -10,7 +10,7 @@ class UsuarioSchema(BaseModel):
     usuario: str
 
     class Config:
-        from_atibutes = True
+        from_attributes = True
 
 class UsuarioUpdateSchema(BaseModel):
     nome: str
@@ -22,4 +22,6 @@ class UsuarioUpdateSchema(BaseModel):
     usuario: str
 
     class Config:
-        from_atibutes = True
+        from_attributes = True
+
+# valida os dados que entram - saem json
